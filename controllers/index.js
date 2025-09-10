@@ -32,3 +32,35 @@ exports.logout=(req,res)=>{
         return res.redirect('/');
     })
 }
+
+exports.profilePage =(req,res)=>{
+    return res.render('./pages/profile');
+}
+
+exports.changePassPage=(req,res)=>{
+    return res.render('./pages/changePass');
+}
+
+exports.changePass=async(req,res)=>{
+    let {id} = req.params;
+    const {oldPassword,newPassword,confirmPassword} = req.body;
+   
+    let user = await User.findById(id);
+
+    let isValid = bcrypt.compare(user.password,oldPassword);
+
+    if(isValid){
+        if(newPassword == confirmPassword){
+            user.password = await bcrypt.hash(newPassword,10);
+            await user.save();
+            console.log("Password change Successfully.");
+            return res.redirect('/logout');
+        }else{
+            console.log("New Password and confirm Password not match.");        
+            return res.redirect(req.get('Referrer') || '/');
+        }
+    }else{
+        console.log("Old Password Not Match.");        
+        return res.redirect(req.get('Referrer') || '/');
+    }
+}

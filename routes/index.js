@@ -1,10 +1,10 @@
 const { Router } = require("express");
-const { homePage, signup, signupPage, loginPage, logout } = require("../controllers");
+const { homePage, signup, signupPage, loginPage, logout, profilePage, changePassPage , changePass} = require("../controllers");
 const passport = require("passport");
 
 const router = Router();
 
-router.get('/',passport.userAuth,homePage);
+
 
 router.get('/signup',signupPage);
 router.post('/signup',signup);
@@ -12,6 +12,15 @@ router.post('/signup',signup);
 router.get('/login',loginPage);
 router.post('/login',passport.authenticate('local',{successRedirect:'/',failureRedirect:'/login'}));
 
-router.get('/logout',logout)
+router.use(passport.userAuth);
+
+router.get('/logout',logout);
+
+router.get('/',homePage);
+
+router.get('/profile',profilePage);
+
+router.get('/changePass',changePassPage);
+router.post('/changePass/:id',changePass);
 
 module.exports = router;
