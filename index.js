@@ -4,6 +4,7 @@ const bodyParser = require('body-parser');
 const LocalStrategy = require('./middlewares/passport');
 const session = require('express-session');
 const passport = require('passport');
+const flash = require('connect-flash');
 const port = 8081;
 const app = express();
 
@@ -21,7 +22,8 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 app.use(express.static('public'));
-
+app.use(flash());
+app.use(passport.flashMessage);
 app.use('/',require('./routes'));
 
 app.listen(port,(err)=>{

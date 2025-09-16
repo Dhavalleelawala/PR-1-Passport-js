@@ -56,6 +56,14 @@
             <form class="form-horizontal m-t-20" action="/changePass/<%= user.id %>" method="post">
               <div class="row p-b-30">
                 <div class="col-12">
+                  <div class="mb-3">
+                    <% if(flash.error[0]){ %> 
+                    <div class="alert alert-danger">
+                      <p><%= flash.error[0] %></p>
+                      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>  
+                    <% } %>
+                  </div>
                   <div class="input-group mb-3">
                     <div class="input-group-prepend">
                       <span

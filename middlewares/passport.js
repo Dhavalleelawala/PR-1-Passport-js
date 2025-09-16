@@ -29,12 +29,21 @@ passport.deserializeUser(async(id,done)=>{
 });
 
 passport.userAuth = (req,res,next)=>{
-    console.log(req.isAuthenticated());
     if(req.isAuthenticated()){
      res.locals.user = req.user;
      return next();
     }
     return res.redirect('/login');
+}
+
+passport.flashMessage = (req,res,next)=>{
+    // console.log(req.flash('success')[0]);
+    
+    res.locals.flash = {
+        success : req.flash('success') || null,
+        error : req.flash('error') || null,
+    }
+    next();
 }
 
 module.exports = passport;
